@@ -1,13 +1,30 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
-    }
+void main() {
+        Product product1 = new Product(1, "Книга", 200, "Книги");
+        Product product2 = new Product(2, "Молоко", 200, "Книги");
+        Product product3 = new Product(1, "Молоко", 200, "Книги");
+        Product product4 = new Product(1, "Молоко", 200, "Колбасы");
+
+        System.out.println(product1.toString());
+        System.out.println(product1.equals(product2));
+        System.out.println(product1.equals(product3));
+        System.out.println(product1.equals(product4));
+
+
+
+        Product [] basket1 =  {product1, product2, product3, product4};
+        Product [] basket2 =  {product1, product2, product3, product4};
+        Product [] basket3 =  {product1, product2, product3};
+
+        Order order1 = new Order("Покупатель1", basket1);
+        Order order2 = new Order("Покупатель1", basket2);
+        Order order3 = new Order("Покупатель1", basket3);
+
+        System.out.println(order1.toString());
+        System.out.println(order1.equals(order2));
+        System.out.println(order1.equals(order3));
+
+
+
+
 }
