@@ -23,29 +23,27 @@ public class Order {
             return false;
         }
         Order order = (Order) o;
+        if (Objects.equals(customer, order.customer)) return true;
 
-        if (order.basket != null &&  basket != null) {
+        if (order.basket == null && basket == null) {
             return true;
-        } else if (order.basket == null &&  basket == null) {
-            System.out.println("Оба массива пустые, значит равны?");
-            return true;
-        } else if (order.basket == null ||  basket == null) {
+        } else if (order.basket == null || basket == null) {
             return false;
         }
 
         if (order.basket.length != basket.length) return false;
-        boolean a = true;
         for (int i = 0; i < basket.length; i++) {
-            if (order.basket[i] == null || basket[i] == null) {
-                a =  false;
-                break;
+            if (order.basket[i] == null && basket[i] == null) {
+                continue;
+
+            } else if (order.basket[i] == null || basket[i] == null) {
+                return false;
             }
             if (!order.basket[i].equals(basket[i])) {
-                a = false;
-                break;
+                return false;
             }
         }
-        return a && Objects.equals(customer, order.customer);
+
 
     }
 }
