@@ -18,12 +18,16 @@ public class Order {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
         Order order = (Order) o;
-        if (Objects.equals(customer, order.customer)) return true;
+        if (!Objects.equals(customer, order.customer)) {
+            return false;
+        }
 
         if (order.basket == null && basket == null) {
             return true;
@@ -43,7 +47,8 @@ public class Order {
                 return false;
             }
         }
-
-
+        return true;
     }
+
+
 }
